@@ -1,0 +1,48 @@
+networks:
+  my-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+services:
+  alice-container:
+    build: ./alice-container
+    container_name: alice-container
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -f 'python3.*client.py'"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.10
+    volumes:
+    - ./alice-container:/lab
+    - ./config.py:/lab/config.py
+    - ./certs:/certs
+
+
+  bob-container:
+    build: ./bob-container
+    container_name: bob-container
+    depends_on:
+      alice-container:
+        condition: service_healthy
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    networks:
+      my-network:
+        ipv4_address: 172.28.0.11
+    volumes:
+    - ./bob-container:/lab
+    - ./config.py:/lab/config.py
+    - ./certs:/certs
+
+
+
+  
+
+  
