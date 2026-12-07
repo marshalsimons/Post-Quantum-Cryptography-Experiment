@@ -13,7 +13,9 @@ A sufficiently powered quantum computer will break the RSA encryption algorithm 
 
 A critical networking difference between RSA and ML-DSA is the increase in both public key and signatures sizes. RSA-2048, the previous standard choice had a public key and signature size of 256 bytes each, while ML-DSA has 1,952 and 3,309 bytes respectively. Notably, ML-DSA sizes both exceed a standard MTU of 1,500 for layer 2 traffic for both ethernet and 802.11 mediums. As a result, packets exceeding the MTU will be fragmented into additional segments, leading to more traffic on the wire and reduced efficiently of networking devices. In this lab, I implemented a TLS 1.3 handshake between Alice and Bob with Alice to measure the differences in completion time and segment count for each handshake. I ran a simulation of 10,000 iterations split between RSA-2048 and ML-DSA-65 using python scripting to perform the quantitative measurements. This experiment resulted in a median increase of 0.76ms or 34.66% for completion time and 4 addition segments or 30.77% per handshake. While networks with low latency are likely to absorb the overhead through infrastructure improvements, objects with high latency or are resource-constrained may introduce more profound degradations.
 
-![Handshake completion time](images/image1.png) ![Segment count](images/image2.png)
+<img width="527" height="433" alt="image" src="https://github.com/user-attachments/assets/70cf834e-3ffd-41a9-abdc-5dc88f27ea49" /><img width="353" height="438" alt="image" src="https://github.com/user-attachments/assets/6a76fff0-fc8d-4ed7-8a1d-d08712771a7f" />
+
+
 
 ## Three Main Ideas
 
