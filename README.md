@@ -6,7 +6,7 @@
 - Description: This presentation covers the difference between the classical encryption algorithm RSA and the new post-quantum standard ML-DSA by performing key quantitative measurements on the TLS 1.3 handshake.
 - Link to Github Repo: <https://github.com/marshalsimons/Post-Quantum-Cryptography-Experiment/blob/main/README.md>
 - Presentation: [Post Quantum Cryptography Experiment Presentation (11:45)](https://youtu.be/k4P8K3_P_A4)
-   •	Correction, HQC is a backup to ML-KEM, SLH-DSA is a backup to ML-DSA. Mention of key size increase holds for both standards. 
+   - Correction, HQC is a backup to ML-KEM, SLH-DSA is a backup to ML-DSA.
 
 ## Why You Should Care
 
@@ -20,13 +20,12 @@ A critical networking difference between RSA and ML-DSA is the increase in both 
 
 ## Three Main Ideas
 
-1.	Classical methods are weak in the quantum age.
-   •	Factor based cryptography is a critical security risk that must be replaced with post-quantum alternatives to mitigate quantum threats. Shor’s algorithm breaks the RSA algorithm widely used in certificate signatures during authentication. By deriving the factors of a public certificate, a malicious actor could generate the matching private certificate compromise the authenticated channel.
-2.	Modern replacements are not without their cost.
-   •	Lattice-based cryptography is currently resistance to quantum threats but increases the key sizes of signatures and public keys. Larger key sizes that lead to MTU exceedances cause fragmentation into additional segments, degrading performance of TLS 1.3 handshakes by nearly a third. Degraded performance on networking devices consumes additional resources and lowers the threshold for effective denial of service attacks.
-3.	Resource constrained devices pose the largest threat.
-   •	Devices with limited compute resources unable to be upgraded will be most vulnerable to additional overhead requirements. While ML-DSA provided a measurable difference to TLS 1.3 handshake connection time and segments, the backup of SLH-DSA would result in even more profound degradation. Network defenders and policy makers should test the performance of backup algorithms to analyzed if their devices can accept the migration, else be removed from service.
-
+1. **Classical methods are weak in the quantum age.**
+   - Factoring-based cryptography is a critical security risk that must be replaced with post-quantum alternatives to mitigate quantum threats. Shor’s algorithm breaks the RSA algorithm widely used in certificate signatures during authentication. By factoring the modulus in a certificate's public key, a malicious actor could derive the matching private key and compromise the authenticated channel.
+2. **Modern replacements are not without their cost.**
+   - Lattice-based cryptography is currently resistant to quantum threats but increases the sizes of public keys and signatures. Larger sizes that exceed the MTU cause fragmentation into additional segments, degrading performance of TLS 1.3 handshakes by nearly a third. Degraded performance on networking devices consumes additional resources and lowers the threshold for effective denial-of-service attacks.
+3. **Resource-constrained devices pose the largest threat.**
+   - Devices with limited compute resources that cannot be upgraded will be most vulnerable to additional overhead requirements. While ML-DSA made a measurable difference to TLS 1.3 handshake completion time and segment count, the backup, SLH-DSA, would likely cause even greater degradation. Network defenders and policymakers should test the performance of backup algorithms to analyze whether their devices can handle the migration, and remove from service those that cannot.
 
 ## Authorization and Legal Considerations
 
