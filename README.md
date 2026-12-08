@@ -72,7 +72,9 @@ A major limitation I encountered is variance, which I suspect was caused by my e
 I plan to continue this research by applying satellite communication variables to assess post-quantum performance and how it affects satellites' resistance to denial-of-service attacks. By introducing the approximate latency and error rates that satellite communications encounter, the variance between cryptographic algorithms may shift negatively for defensive operators. I also plan on including SLH-DSA, as it currently stands as the fallback should lattice-based cryptography be compromised. As another option, I may move from signature authentication to key encapsulation by comparing ECDH to its primary replacement, ML-KEM, and the backup, HQC.
 
 ## Additional Resources
-- NIST Federal Information Processing Standards 203
-- IETF Post-Quantum Cryptography for Engineers
-- Comparative Study of Cryptographic Algorithms in Post Quantum Computing Landscape
+- [NIST Federal Information Processing Standards 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf)
+- [IETF RFC 9958: Post-Quantum Cryptography for Engineers](https://www.rfc-editor.org/rfc/rfc9958.html)
+- [Comparative Study of Cryptographic Algorithms in Post Quantum Computing Landscape](https://ieeexplore.ieee.org/document/10810828)
+
+
 
