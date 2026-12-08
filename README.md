@@ -15,9 +15,10 @@ A sufficiently powered quantum computer will break the RSA encryption algorithm 
 
 A critical networking difference between RSA and ML-DSA is the increase in both public key and signature sizes. RSA-2048, the previous standard choice, had public key and signature sizes of 256 bytes each, while ML-DSA-65 has 1,952 and 3,309 bytes, respectively. Notably, both ML-DSA sizes exceed a standard MTU of 1,500 bytes for Layer 2 traffic on both Ethernet and 802.11 mediums. As a result, data exceeding the MTU is split into additional segments, leading to more traffic on the wire and reduced efficiency of networking devices. In this lab, I implemented a TLS 1.3 handshake between Alice and Bob to measure the differences in completion time and segment count for each handshake. I ran a simulation of 10,000 iterations split between RSA-2048 and ML-DSA-65 using Python scripting to perform the quantitative measurements. This experiment resulted in a median increase of 0.76 ms (34.66%) for completion time and 4 additional segments (30.77%) per handshake. While networks with low latency are likely to absorb the overhead through infrastructure improvements, objects with high latency or that are resource-constrained may experience more profound degradation.
 
-<!-- Add your two images here. Upload them to the repo and match the file names. -->
-![Figure 1](images/image1.jpeg)
-![Figure 2](images/image2.jpeg)
+<img width="527" height="433" alt="image" src="https://github.com/user-attachments/assets/a77a6d2e-f327-4e43-8914-f1735f5cbbf7" />
+<img width="353" height="438" alt="image" src="https://github.com/user-attachments/assets/5b22b99c-8ef2-40f8-badf-2d8011eb75cb" />
+
+
 
 ## Three Main Ideas
 
@@ -74,4 +75,5 @@ I plan to continue this research by applying satellite communication variables t
 
 - NIST Federal Information Processing Standards 203
 - IETF Post-Quantum Cryptography for Engineers
-- Comparative Study of Cryptographic Algorithms in Post-Quantum Computing Landscape
+- Comparative Study of Cryptographic Algorithms in Post Quantum Computing Landscape
+
