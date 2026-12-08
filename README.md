@@ -26,7 +26,7 @@ A critical networking difference between RSA and ML-DSA is the increase in both 
 2. **Modern replacements are not without their cost.**
    - Lattice-based cryptography is currently resistant to quantum threats but increases the sizes of public keys and signatures. Larger sizes that exceed the MTU cause fragmentation into additional segments, degrading performance of TLS 1.3 handshakes by nearly a third. Degraded performance on networking devices consumes additional resources and lowers the threshold for effective denial-of-service attacks.
 3. **Resource-constrained devices pose the largest threat.**
-   - Devices with limited compute resources that cannot be upgraded will be most vulnerable to additional overhead requirements. While ML-DSA made a measurable difference in TLS 1.3 handshake completion time and segment count, the backup, SLH-DSA, would likely cause even greater degradation. Network defenders and policymakers should test the performance of backup algorithms to analyze whether their devices can handle the migration, and remove from service those that cannot.
+   - Devices with limited compute resources that cannot be upgraded will be most vulnerable to additional overhead requirements. While ML-DSA made a measurable difference in TLS 1.3 handshake completion time and segment count, the backup, SLH-DSA, would likely cause even greater degradation. Network defenders and policymakers should test the performance of backup algorithms to analyze whether their devices can handle the migration, and plan to sunset those that cannot.
 
 ## Authorization and Legal Considerations
 
